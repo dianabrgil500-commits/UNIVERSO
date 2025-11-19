@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Descubrimientos Espaciales</title>
+
+<style>
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #0a0f29, #000);
+  color: #e6e6ff;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+#starsCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+
+header {
+  background: rgba(10, 15, 40, 0.7);
+  backdrop-filter: blur(8px);
+  padding: 20px;
+  text-align: center;
+  border-bottom: 2px solid #4d6aff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  font-size: 2.5em;
+  letter-spacing: 2px;
+  margin: 0;
+  text-shadow: 0 0 10px #6d8cff;
+}
+
+/* MENÚ DESPLEGABLE */
+nav {
+  margin-top: 10px;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+}
+
+nav ul li {
+  display: inline-block;
+  position: relative;
+  margin: 0 15px;
+}
+
+nav ul li a {
+  color: #9bb3ff;
+  text-decoration: none;
+  font-size: 1.1em;
+  transition: 0.3s;
+}
+
+nav ul li a:hover {
+  color: white;
+  text-shadow: 0 0 10px #7d9aff;
+}
+
+nav ul li ul {
+  display: none;
+  position: absolute;
+  background: #0e1438;
+  padding: 10px;
+  border: 1px solid #4d6aff;
+  border-radius: 10px;
+}
+
+nav ul li:hover ul {
+  display: block;
+}
+
+nav ul li ul li {
+  display: block;
+  margin: 10px 0;
+}
+
+
+section {
+  padding: 50px 20px;
+  width: 90%;
+  margin: auto;
+  animation: fadeIn 1.2s ease;
+  position: relative;
+  z-index: 2;
+}
+
+h2 {
+  font-size: 2em;
+  border-left: 4px solid #6b83ff;
+  padding-left: 15px;
+  margin-bottom: 20px;
+  text-shadow: 0 0 8px #748bff;
+}
+
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background: rgba(20, 30, 70, 0.55);
+  border: 1px solid #4d6aff;
+  border-radius: 20px;
+  padding: 20px;
+  backdrop-filter: blur(5px);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 20px #6f87ff;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1.1s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.slider {
+  max-width: 800px;
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 2px solid #4d6aff;
+  box-shadow: 0 0 15px #748bff;
+}
+
+.slides {
+  display: flex;
+  width: 300%;
+  animation: slide 12s infinite;
+}
+
+.slides img {
+  width: 100%;
+}
+
+@keyframes slide {
+  0% { transform: translateX(0%); }
+  33% { transform: translateX(-100%); }
+  66% { transform: translateX(-200%); }
+  100% { transform: translateX(0%); }
+}
+
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+
+<canvas id="starsCanvas"></canvas>
+
+<header>
+  <h1>Descubrimientos Espaciales Recientes</h1>
+  <nav>
+    <ul>
+      <li><a href="#">Exploración</a>
+        <ul>
+          <li><a href="#exoplanetas">Exoplanetas</a></li>
+          <li><a href="#telescopios">Nuevos Telescopios</a></li>
+          <li><a href="#misiones">Misiones</a></li>
+	  <li><a href="#elfuturodelaexploraciónespacial">El Futuro de la Exploración Espacial</a></li>
+        </ul>
+      </li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#futuro">Futuro del Espacio</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="slider" id="galeria">
+  <div class="slides">
+    <img src="ESPACIO 3.jpg"width="500" height="550">
+    <img src="NEBULA.jpg"width="500" height="550">
+    <img src="PLANET.jpg"width="500" height="550">
+    <img src="PLANET3.jpg"width="500" height="550">
+    <img src="PLANET2.jpg"width="500" height="550">
+    <img src="PLANET5.jpg"width="500" height="550">
+     <img src="PLANET6.jpg"width="500" height="550">
+    <img src="PLANET7.jpg"width="500" height="550">
+  </div>
+</div>
+
+<section id="exoplanetas" class="reveal">
+  <h2>Descubrimientos de Exoplanetas</h2>
+
+  <div class="cards">
+    <div class="card">
+      <img src="https://d1o50x50snmhul.cloudfront.net/wp-content/uploads/2017/04/19170040/kepler-186f.jpg">
+      <h3>Kepler-186f</h3>
+      <p>Uno de los primeros exoplanetas similares a la Tierra ubicado en la zona habitable.
+Kepler-186f se destaca por ser el primer exoplaneta descubierto, que es similar en tamaño a la Tierra y está ubicado en la 
+zona habitable de su sistema estelar. Esto último significa que, debido a su distancia de la estrella que orbita, 
+teóricamente podría existir agua líquida en su superficie.Esto, a su vez, significa que es un planeta que teóricamente podría albergar vida.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://d.newsweek.com/en/full/2139319/trappist-1-artwork.jpg">
+      <h3>TRAPPIST-1</h3>
+      <p>Sistema con 7 planetas del tamaño de la Tierra, tres de ellos potencialmente habitables.
+	TRAPPIST-1 es una estrella enana ultra fría del tipo espectral M8, situada a unos 39 años luz de la Tierra,
+ en la constelación de Acuario.En 2017, el telescopio espacial Spitzer de la NASA confirmó que TRAPPIST-1 cuenta con siete planetas, 
+todos con tamaños similares al de la Tierra y con composiciones rocosas. 
+Estos planetas, denominados TRAPPIST-1 b, c, d, e, f, g y h, orbitan muy cerca de su estrella, 
+tan cerca que todos cabrían dentro de la órbita de Mercurio. Aun así, debido a la baja energía de su sol, no están expuestos a temperaturas extremas. </p>
+    </div>
+
+    <div class="card">
+      <img src="https://www.americaspace.com/wp-content/uploads/2013/03/Kepler22bArtwork.jpg">
+      <h3>Kepler-22b</h3>
+      <p>Un exoplaneta 2.4 veces más grande que la Tierra, con posibilidad de océanos.Kepler-22b está clasificado entre las super-Tierras, un tipo de exoplanetas intermedios entre la Tierra y Neptuno.
+ Su masa exacta no se conoce, pero los modelos sugieren que podría estar compuesta por una mezcla de silicatos, agua y posiblemente una atmósfera espesa.
+ Su densidad, aún no medida directamente, condicionará los escenarios de formación y las hipótesis de habitabilidad.</p>
+    </div>
+  </div>
+</section>
+
+<section id="telescopios" class="reveal">
+  <h2>Nuevos Telescopios Revolucionarios</h2>
+
+  <div class="cards">
+    <div class="card">
+      <img src="https://scitechdaily.com/images/Artist-Concept-NASA-James-Webb-Space-Telescope.jpg">
+      <h3>James Webb Space Telescope</h3>
+      <p>Ha revelado galaxias más antiguas que cualquier otro telescopio.
+​	El telescopio Webb ofrece una resolución y sensibilidad sin precedentes, y permite una amplia gama de investigaciones en los campos de la astronomía y la cosmología.
+​	Uno de sus principales objetivos es observar algunos de los eventos y objetos más distantes del universo, como la formación de las primeras galaxias. 
+	Este tipo de objetivos están fuera del alcance de los instrumentos terrestres y espaciales actuales.
+	Entre sus objetivos están incluidos estudiar la formación de estrellas y planetas y obtener imágenes directas de exoplanetas y novas.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://scitechdaily.com/images/NASA-Nancy-Grace-Roman-Space-Telescope-scaled.jpg">
+      <h3>Roman Space Telescope</h3>
+      <p>Permitirá un mapeo del universo 100 veces más amplio que el Hubble.
+El telescopio cuenta con un espejo primario de 2,4 metros (7,9 pies) de diámetro, del mismo tamaño que el del Telescopio Espacial Hubble.
+ El Telescopio Espacial Roman está diseñado para albergar dos instrumentos: el Instrumento de Campo Amplio y un coronógrafo, un instrumento de demostración tecnológica.
+ El Instrumento de Campo Amplio tendrá un campo de visión 100 veces mayor que el del instrumento infrarrojo del Hubble, lo que le permitirá capturar una mayor porción del cielo en menos tiempo de observación.
+ El coronógrafo realizará imágenes de alto contraste y espectroscopía de exoplanetas cercanos.</p>
+    </div>
+  </div>
+</section>
+
+<section id="misiones" class="reveal">
+  <h2> Misiones Espaciales Actuales</h2>
+
+  <div class="cards">
+    <div class="card">
+      <img src="https://cdn.milenio.com/uploads/media/2022/11/13/cohete-de-artemis-i-de.jpg">
+      <h3>Artemis</h3>
+      <p>La NASA busca presencia humana sostenible en la Luna.
+El programa Artemis es un programa espacial internacional que busca volver a pisar la Luna (llevar allí a "la primera mujer y el próximo hombre"),
+ establecer una presencia sostenible en la superficie y la órbita lunar y sentar las bases de una economía lunar. 
+Liderada por la NASA, cuenta con el apoyo de media docena de Agencias Espaciales (entre ellas la Europea y la Mexicana) y un gran número de empresas privadas.
+ Oficialmente, se considera la antesala del programa espacial de la NASA para poner humanos en Marte.
+Durante la próxima década, Artemis desarrollará y pondrá en órbita lunar o en la superficie de la Luna todo tipo de naves, rovers, módulos de aterrizaje robóticos,
+ satélites, estaciones espaciales e infraestructuras básicas de la futura base lunar. También llevará a la Luna los primeros equipos para comenzar a explotar los
+ recursos propios del satélite. Artemis es el proyecto más sólido para la 'colonización' efectiva de la Luna, con permiso de la base lunar ILRS de China, 
+en la que también participan Rusia y otros aliados de China</p>
+    </div>
+
+    <div class="card">
+      <img src="http://media.giphy.com/media/toeiJKzfZ5uoM/giphy.gif">
+      <h3>Starship</h3>
+      <p>Nave diseñada para colonizar Marte y transportar carga masiva.
+La nave (nombrada como Starship) se usará en lanzamientos orbitales en conjunto con una primera etapa, el propulsor Super Heavy,
+ por lo que servirá como un vehículo de lanzamiento de dos etapas a órbita .
+A la combinación de nave espacial (2.ª etapa) y propulsor (1.ª etapa) también se le llama Starship.
+La gran carga útil esperada de hasta 150.000 kg lo convertiría en un vehículo de lanzamiento superpesado.
+ Starship es actualmente el cohete más poderoso en la historia, y el primer cohete orbital 100% reutilizable.
+</p>
+    </div>
+  </div>
+</section>
+<section id="futuro" class="reveal">
+  <h2>El Futuro de la Exploración Espacial</h2>
+  <div class="cards">
+
+    <div class="card">
+      <img src="https://explorandoelcosmos.com/wp-content/uploads/evolucion-y-el-posible-futuro-de-SpaceX-en-la-industria-aeroespacial-1024x585.jpg">
+      <h3>Colaboración internacional en el espacio</h3>
+      <p>La colaboración entre naciones también jugará un papel crucial en el futuro de la exploración espacial.
+ Proyectos como la Estación Espacial Internacional (EEI) han demostrado que el trabajo conjunto puede llevar a grandes avances. 
+Se espera que esta tendencia continúe, con alianzas para explorar la Luna y Marte, lo que permitirá compartir recursos y conocimientos.
+El futuro de la exploración espacial no solo se limita a la ciencia y la tecnología, sino que también plantea preguntas filosóficas sobre nuestro lugar en el universo y la posibilidad de vida extraterrestre. A medida que avanzamos, es fundamental seguir reflexionando sobre el impacto de nuestras acciones en el espacio y cómo estas pueden influir en el futuro de la humanidad.</p>
+    </div>
+
+    <div class="card">
+      <img src="https://outerspace.es/wp-content/uploads/cuales-son-los-avances-recientes-en-la-tecnologia-espacial-su-impacto-potencial-en-la-exploracion-espacial-y-nuestra-comprension-del-universo.jpg">
+      <h3>Retos y oportunidades en la exploración espacial del mañana</h3>
+      <p>La exploración espacial del mañana se enfrenta a una serie de retos significativos que deben ser
+ superados para avanzar en nuestra comprensión del universo. Uno de los principales desafíos es el financiamiento de misiones a 
+largo plazo. A medida que los costos de las tecnologías avanzadas y las misiones se incrementan, encontrar fuentes de financiamiento
+ sostenibles se vuelve crucial. Esto incluye la colaboración entre gobiernos, agencias espaciales y el sector privado, 
+así como la búsqueda de inversión en innovación..</p>
+    </div>
+    <div class="card">
+      <img src="https://img.freepik.com/fotos-premium/futuro-exploracion-espacial-traje-espacial-avanzado-disenado-astronautas-intrepidos-abraza-maravillas-ciencia-tecnologia-mientras-viajan-planetas-distantes-mas-alla_984126-10933.jpg">
+      <h3> ¿Cómo la exploración espacial impactará la vida en la Tierra?</h3>
+      <p>La exploración espacial tiene un impacto significativo en la vida en la Tierra, no solo en términos de avances tecnológicos, sino también en nuestra comprensión del universo y su influencia en la vida diaria.
+ A medida que las agencias espaciales y empresas privadas continúan desarrollando misiones para explorar otros planetas, los beneficios se extienden a diversas áreas de nuestra vida cotidiana.</p>
+    *Telecomunicaciones: La tecnología de satélites desarrollada para la exploración espacial ha mejorado enormemente las comunicaciones globales.
+   *Medicina: Innovaciones en imágenes médicas y tratamientos han sido impulsadas por tecnologías diseñadas para monitorear la salud de los astronautas.
+   *Materiales avanzados: Los materiales desarrollados para soportar condiciones extremas en el espacio han sido adaptados para mejorar productos en la Tierra, como ropa y equipos deportivos.
+</div>
+
+  </div>
+</section>
+
+<script>
+// EFECTO DE REVEAL AL HACER SCROLL
+const reveals = document.querySelectorAll('.reveal');
+
+function checkReveal() {
+  const windowHeight = window.innerHeight;
+
+  reveals.forEach((el) => {
+    const top = el.getBoundingClientRect().top;
+    if (top < windowHeight - 50) {
+      el.classList.add('visible');
+    }
+  });
+}
+window.addEventListener('scroll', checkReveal);
+checkReveal();
+
+
+const canvas = document.getElementById("starsCanvas");
+const ctx = canvas.getContext("2d");
+function resizeCanvas() {
+  canvas.width = innerWidth;
+  canvas.height = innerHeight;
+}
+resizeCanvas();
+addEventListener('resize', resizeCanvas);
+
+let stars = [];
+function createStar() {
+  return {
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    size: Math.random() * 1.5 + 0.5,
+    speed: Math.random() * 0.8 + 0.2,
+    twinkle: Math.random()
+  };
+}
+
+for (let i = 0; i < 250; i++) stars.push(createStar());
+
+function drawStars() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  stars.forEach(s => {
+    s.twinkle += 0.03;
+    const alpha = 0.5 + Math.sin(s.twinkle) * 0.5;
+
+    const gradient = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.size * 3);
+    gradient.addColorStop(0, `rgba(255,255,255,${alpha})`);
+    gradient.addColorStop(1, "rgba(255,255,255,0)");
+
+    ctx.fillStyle = gradient;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.size * 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    s.y += s.speed;
+    if (s.y > canvas.height) s.y = 0;
+  });
+
+  requestAnimationFrame(drawStars);
+}
+drawStars();
+</script>
+
+
+ 
+</script>
+
+</body>
+</html>
